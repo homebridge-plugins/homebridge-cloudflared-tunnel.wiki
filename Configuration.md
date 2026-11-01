@@ -29,5 +29,6 @@ Add the following to your configuration file inside the `platforms` array.
 | `hostname` | `string` | - | The hostname to tunnel to. If you are using a URL, you do not need to specify the protocol, hostname, or port. |
 | `port` | `number` | - | The port to tunnel to. If you are using a URL, you do not need to specify the protocol, hostname, or port. |
 | `verifyTLS` | `boolean` | `false` | Verify the TLS certificate of the origin server. |
-| `logging` | `string` | `` | Plugin Logging Setting |
+| `logging` | `string` | `` | None turns off all messages from this plugin. Standard shows normal activity, warnings and errors. Debug adds detailed messages, and is what to use when reporting a problem. Default behaves the same as Standard. |
 | `enableMatter` | `boolean` | `true` | Enable Matter mode for this plugin. In Matter mode, the plugin publishes only the Matter tunnel status accessory endpoint. |
+| `allowInvalidCharacters` | `boolean` | `false` | Keep accessory names exactly as they are set. Without this, characters HomeKit does not accept are stripped out and the change is reported in the log. |
