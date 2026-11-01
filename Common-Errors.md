@@ -4,13 +4,21 @@ Here are some of the common problems you may experience with the plugin and how 
 
 If the plugin cannot start or log in:
 
-- Check the Cloudflare notice is accepted in the settings and the local service the tunnel points at is running
-- The log usually contains the exact reason - enable debug mode (Homebridge UI → Settings → Log Settings → debug level) and restart for more detail
+- Check the local service the tunnel points at is running
+- For a quick tunnel (no token), turn on **Auto Start Tunnel Install** so the plugin can download `cloudflared`. If it is off, the log shows *"Skipping tunnel setup."* and the sensor shows the tunnel as not running
+- The log usually contains the exact reason. For more detail, set this plugin's **Plugin Logging Level** to **Debug**, or turn on **Homebridge Debug Mode** (Homebridge UI → Settings → Startup & Environment; a child bridge has its own Debug Mode in its child bridge settings), then restart
 
 ## Devices Not Appearing or Not Responding
 
 - Restart Homebridge after any configuration change
-- Check the device works in its own manufacturer app first - the plugin can only see what the account sees
+- Check the local address the tunnel points at opens in a browser on the Homebridge machine
+
+## Common Log Messages
+
+- **"Missing required config: url or {protocol}://{hostname}:{port}"** - enter either a full URL, or a protocol, hostname and port
+- **"Cannot have both url and hostname in config"** - use one or the other, not both
+- **"Missing required config: token"** - a named tunnel needs its Cloudflare tunnel token
+- **"Cloudflared error: ... is not found"** - `cloudflared` is not installed yet. Turn on **Auto Start Tunnel Install**, or install `cloudflared` yourself
 
 ## Getting More Help
 
